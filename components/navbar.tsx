@@ -59,7 +59,7 @@ export const Navbar = () => {
     <nav className="w-full mt-4 rounded-2xl bg-[#E7F1F8] text-[#031724] p-3">
       <div className="flex items-center justify-between gap-4">
         <a href="/">
-          <img src="logo.png" alt="Logo" className="h-8 w-auto" />
+          <img src="/logo.png" alt="Logo" className="h-9 w-auto" />
         </a>
 
         {/* Desktop nav links */}

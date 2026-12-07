@@ -1,7 +1,11 @@
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 import { Marquee } from "@/components/marquee";
 import { Navbar } from "@/components/navbar";
 import ProductsSection from "@/components/ProductsSection";
 import SolutionsSection from "@/components/SolutionsSection";
+import TeamSection from "@/components/TeamSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 
 const logos = [
   { src: "/logos/logo-1.svg", alt: "Client 1" },
@@ -202,30 +206,13 @@ export default function Home() {
 
         <ProductsSection />
 
-        <section
-          id="team"
-          className="w-full min-h-[100vh] rounded-2xl bg-[#0D73B5] text-white p-6 md:p-10 mt-6"
-        >
-          {/* Team content */}
-        </section>
+        <TeamSection/>  
 
-        <section
-          id="testimonials"
-          className="w-full min-h-[100vh] rounded-2xl bg-[#F5F9FC] text-[#031724] p-6 md:p-10 mt-6"
-        >
-          {/* Testimonials content */}
-        </section>
+        <TestimonialsSection />
 
-        <section
-          id="contact"
-          className="w-full min-h-[100vh] rounded-2xl bg-[#0A5A8C] text-white p-6 md:p-10 mt-6"
-        >
-          {/* Contact content */}
-        </section>
+        <ContactSection />
 
-        <footer className="w-full mt-6 rounded-2xl bg-[#031724] text-white py-8 px-6 md:px-10">
-          {/* Footer content */}
-        </footer>
+        <Footer />
       </main>
     </div>
   );

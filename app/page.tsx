@@ -130,7 +130,7 @@ export default function Home() {
         {/* Left: Image */}
         <div className="w-full lg:w-1/2">
           <img
-            src="/about-tech.jpg" // Replace with your actual team/tech image
+            src="/about.jpg" // Replace with your actual team/tech image
             alt="Our technology team"
             className="w-full h-[400px] lg:h-[500px] object-cover rounded-2xl"
           />

@@ -8,12 +8,12 @@ export default function ProductsSection() {
   const currentIndexRef = useRef(0);
 
   const products = [
-    { id: 1, name: "Scrambler", subName: "Fingerprint Terminal", price: "$199", image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=800" },
-    { id: 2, name: "Jet Camo", subName: "Access Control", price: "$320", image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800" },
-    { id: 3, name: "Chrome", subName: "Biometric Time Attendance", price: "$450", image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&q=80&w=800" },
-    { id: 4, name: "Zero", subName: "IP CCTV Camera", price: "$120", image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&q=80&w=800" },
-    { id: 5, name: "Bali Re Dot", subName: "PBX Phone System", price: "$850", image: "https://images.unsplash.com/photo-1520923642038-b4259acecbd7?auto=format&fit=crop&q=80&w=800" },
-  ];
+    { id: 1, name: "Horus H1", subName: "Time Attendance", price: "Ksh 12,500", image: "/products/Horus H1.png" },
+    { id: 2, name: "Zenius", subName: "Card Printer", price: "Ksh 85,000", image: "/products/Zenius.jpg" },
+    { id: 3, name: "Biometric Time Attendance", subName: "Time Attendance", price: "Ksh 18,000", image: '/products/Time Atendance.webp' },
+    { id: 4, name: "Suprema BioMini Plus 2", subName: "Fingerprint Reader", price: "Ksh 8,500", image: "/products/Suprema.png" },
+    { id: 5, name: "SenseFace 2A-05", subName: "Access control", price: "Ksh 45,000", image: "/products/SenseFace.jpg" },
+];
 
   const loopedProducts = [...products, ...products, ...products, ...products, ...products];
   const spacing = 0.1;

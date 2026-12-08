@@ -1,7 +1,13 @@
-import React from "react";
+'use client';
+
+import React, { useState, useEffect } from "react";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026); // Fallback value
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="w-full rounded-2xl bg-[#031724] text-white p-8 md:p-12 xl:p-16 mt-6">

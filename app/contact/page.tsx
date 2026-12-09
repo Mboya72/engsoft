@@ -57,7 +57,7 @@ function QuoteForm() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto mt-12 bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row">
+    <div className="max-w-8xl mx-auto mt-12 bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col md:flex-row">
       
       {/* Left Side - Contact Info */}
       <div className="md:w-2/5 bg-[#031724] text-white p-8 md:p-12 flex flex-col justify-between">

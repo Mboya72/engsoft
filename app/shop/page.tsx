@@ -1,106 +1,43 @@
 import React from "react";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/Footer";
+import { products } from "./data"; // <-- Correct import
 
 export const metadata = {
   title: "Shop Hardware | Engsoft",
   description:
-    "Browse biometric terminals, card printers, and access control systems supplied and installed by Engsoft in Kenya.",
+    "Browse biometric terminals, card printers, CCTV, POS, and access control systems supplied and installed by Engsoft in Kenya.",
 };
-
-type Product = {
-  id: string;
-  name: string;
-  category: string;
-  price: string;
-  description: string;
-  tag?: string;
-};
-
-const products: Product[] = [
-  {
-    id: "hp3000",
-    name: "HP3000 Biometric Hand Punch Reader",
-    category: "Handpunch",
-    price: "Request Quote",
-    description: "High-capacity biometric hand geometry terminal for accurate, reliable time and attendance tracking.",
-    tag: "Popular"
-  },
-  {
-    id: "hp1000",
-    name: "HP1000 Biometric Hand Punch Reader",
-    category: "Handpunch",
-    price: "Request Quote",
-    description: "Entry-level hand punch reader. Eliminates buddy punching and integrates seamlessly with payroll.",
-  },
-  {
-    id: "hp2000",
-    name: "HP2000 Biometric Hand Punch Reader",
-    category: "Handpunch",
-    price: "Request Quote",
-    description: "Advanced hand geometry recognition with Ethernet connectivity and expanded user capacity.",
-  },
-  {
-    id: "hp4000",
-    name: "HP4000 Biometric Hand Punch Reader",
-    category: "Handpunch",
-    price: "Request Quote",
-    description: "Enterprise-grade biometric hand punch with robust security features and high reliability.",
-  },
-  {
-    id: "zenius",
-    name: "Evolis Zenius Card Printer",
-    category: "Card Printers",
-    price: "Request Quote",
-    description: "Compact and reliable single-sided ID card printer for secure employee badges and access cards.",
-    tag: "New"
-  },
-  {
-    id: "biomini",
-    name: "Suprema BioMini Plus 2 Fingerprint Reader",
-    category: "Fingerprint Readers",
-    price: "Request Quote",
-    description: "Advanced USB fingerprint scanner with live finger detection (LFD) for secure identity verification.",
-  },
-  {
-    id: "zkteco-speedface",
-    name: "ZKTeco SpeedFace-V5L [QR]",
-    category: "Face Recognition",
-    price: "Request Quote",
-    description: "Visible light facial recognition terminal for time attendance and access control with QR code support.",
-    tag: "Best Seller"
-  },
-  {
-    id: "zkteco-senseface",
-    name: "ZKTeco SpeedFace, SenseFace & Horus H1 Review",
-    category: "Face Recognition",
-    price: "Request Quote",
-    description: "Explore our range of ZKTeco intelligent facial recognition terminals for every scale of business.",
-  },
-];
 
 const categories = [
   "All Products",
+  "Access Control",
   "Handpunch",
   "Face Recognition",
   "Fingerprint Readers",
   "Card Printers",
+  "CCTV",
+  "Security",
+  "Telephony",
+  "POS",
+  "Office",
+  "HVAC",
 ];
 
 export default function ShopPage() {
   return (
     <div className="w-full bg-[#fafafa] text-[#1d1d1f] flex flex-col min-h-screen">
       
-      {/* Sticky Navbar Wrapper - constrained width */}
+      {/* Sticky Navbar Wrapper */}
       <div className="sticky top-0 z-50 w-full bg-[#fbfbfd]/90 backdrop-blur-md border-b border-gray-200/50">
         <div className="mx-auto w-full max-w-8xl px-4 md:px-6">
           <Navbar />
         </div>
       </div>
 
-      {/* Main Content - constrained width */}
+      {/* Main Content */}
       <main className="flex-1 mx-auto w-full max-w-8xl px-4 md:px-6 pb-20">
-        {/* Compact Hero Section */}
+        {/* Hero */}
         <section className="pt-12 pb-8 flex flex-col md:flex-row items-end justify-between gap-6">
           <div className="max-w-2xl">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#031724]">
@@ -142,15 +79,17 @@ export default function ShopPage() {
         <section className="py-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {products.map((p) => (
-              <div
+              <a
                 key={p.id}
+                href={`/shop/${p.id}`}
                 className="group flex flex-col bg-white rounded-3xl p-5 border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-gray-200 transition-all duration-300"
               >
-                {/* Image Placeholder */}
                 <div className="relative w-full aspect-square bg-gray-50 rounded-2xl mb-5 flex items-center justify-center overflow-hidden">
-                  <span className="text-gray-300 text-xs">Product Image</span>
-                  
-                  {/* Badges */}
+                  <img 
+                    src={p.image} 
+                    alt={p.name} 
+                    className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" 
+                  />
                   {p.tag && (
                     <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-[#031724] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm border border-gray-100">
                       {p.tag}
@@ -158,31 +97,27 @@ export default function ShopPage() {
                   )}
                 </div>
 
-                {/* Content */}
                 <div className="flex flex-col flex-1">
                   <p className="text-[11px] font-semibold text-[#0D73B5] uppercase tracking-wider mb-1">
                     {p.category}
                   </p>
-                  <h3 className="text-base font-bold text-[#031724] leading-snug line-clamp-2">
+                  <h3 className="text-base font-bold text-[#031724] leading-snug line-clamp-2 group-hover:text-[#0D73B5] transition-colors">
                     {p.name}
                   </h3>
                   <p className="text-xs text-gray-500 mt-2 line-clamp-2 flex-1">
                     {p.description}
                   </p>
                   
-                  <div className="mt-5 pt-4 border-t border-gray-100">
-                    <p className="text-sm font-semibold text-[#031724] mb-4">
+                  <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <p className="text-sm font-semibold text-[#031724]">
                       {p.price}
                     </p>
-                    <a
-                      href={`/contact?product=${encodeURIComponent(p.name)}`}
-                      className="block w-full text-center rounded-full bg-[#0D73B5] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A5A8C] transition-colors"
-                    >
-                      Request Product
-                    </a>
+                    <span className="text-sm font-semibold text-[#0D73B5]">
+                      View →
+                    </span>
                   </div>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </section>
@@ -190,6 +125,7 @@ export default function ShopPage() {
         {/* Support Features Row */}
         <section className="py-16 mt-12 border-t border-gray-200">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {/* ... Keep your 4 feature blocks (Delivery, Warranty, etc.) ... */}
             <div className="flex flex-col items-center text-center">
               <svg className="w-8 h-8 text-[#031724] mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
               <h3 className="font-semibold text-sm text-[#031724]">Free Delivery</h3>
@@ -232,11 +168,10 @@ export default function ShopPage() {
         </section>
       </main>
 
-      {/* Footer - Full Width */}
+      {/* Footer */}
       <div className="mx-auto w-full max-w-8xl px-4 mb-8 md:px-6">
         <Footer />
       </div>
-      
     </div>
   );
 }

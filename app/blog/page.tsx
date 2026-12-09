@@ -1,97 +1,13 @@
 import React from "react";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/Footer";
+import { featured, posts } from "./content"; // Import from the new file
 
 export const metadata = {
   title: "Latest Articles & Guides | Engsoft",
   description:
     "Discover the latest insights, tutorials, and industry updates on HR, payroll, biometrics, security and business software in East Africa.",
 };
-
-type Post = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  category: string;
-  readTime: string;
-  image: string; // URL for the background image
-};
-
-const featured: Post = {
-  slug: "biometric-attendance-roi",
-  title: "Choosing the Best Biometric Attendance System for Security, Speed, and Payroll in 2026",
-  excerpt:
-    "With workforce compliance becoming more important than ever, Biometric Time Attendance systems have grown into essential tools for businesses in Kenya...",
-  date: "Sep 15, 2026",
-  category: "Attendance",
-  readTime: "8 min read",
-  // Replace with a real image of a biometric terminal or your dashboard
-  image: "https://images.unsplash.com/photo-1555567744-15e6a9e5d8a1?auto=format&fit=crop&q=80&w=800",
-};
-
-const posts: Post[] = [
-  {
-    slug: "payroll-compliance-kenya",
-    title: "Payroll compliance in Kenya: a practical checklist for 2026",
-    excerpt:
-      "PAYE, NSSF, SHIF and housing levy — what a compliant payroll run should include, and the common gaps we see in audits.",
-    date: "Sep 15, 2026",
-    category: "Payroll",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    slug: "sacco-software-migration",
-    title: "Migrating a SACCO to new software without losing your ledger",
-    excerpt:
-      "A phased migration plan for SACCOs moving off spreadsheets or legacy systems, with data validation checkpoints at each step.",
-    date: "Sep 15, 2026",
-    category: "SACCO",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    slug: "cctv-access-control-integration",
-    title: "Why CCTV and access control should share one platform",
-    excerpt:
-      "Linking video to door events turns footage into evidence. What integration actually means in practice for your premises.",
-    date: "Sep 15, 2026",
-    category: "Security",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    slug: "pabx-vs-voip",
-    title: "PABX vs VoIP: choosing telephony for a multi-branch business",
-    excerpt:
-      "Cost, call quality, recording and scale — a side-by-side comparison for organisations weighing traditional PABX against VoIP.",
-    date: "Sep 15, 2026",
-    category: "Telephony",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    slug: "asset-tagging-audit",
-    title: "Asset tagging that survives an audit and improves tracking",
-    excerpt:
-      "Barcode vs QR vs anodized aluminium tags: durability, scanning range and reporting for fixed asset registers.",
-    date: "Sep 15, 2026",
-    category: "Asset Tagging",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8ed7c508b0?auto=format&fit=crop&q=80&w=600",
-  },
-  {
-    slug: "choosing-erp-sme",
-    title: "Choosing an ERP when you're not an enterprise",
-    excerpt:
-      "The modules an SME actually needs first, and the ones that can wait until you've outgrown spreadsheets.",
-    date: "Sep 15, 2026",
-    category: "ERP",
-    readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
-  },
-];
 
 export default function BlogPage() {
   return (
@@ -127,9 +43,9 @@ export default function BlogPage() {
               <span className="text-sm font-medium px-4 py-2 text-[#031724]">Browse by Category</span>
               <div className="hidden sm:block w-px h-6 bg-gray-200 mx-2"></div>
               <button className="rounded-full bg-[#031724] text-white px-5 py-2 text-xs font-medium">All Posts</button>
-              <button className="rounded-full text-gray-500 hover:bg-gray-100 px-5 py-2 text-xs font-medium transition-colors">Privacy Tips</button>
               <button className="rounded-full text-gray-500 hover:bg-gray-100 px-5 py-2 text-xs font-medium transition-colors">Security News</button>
-              <button className="rounded-full text-gray-500 hover:bg-gray-100 px-5 py-2 text-xs font-medium transition-colors">VPN Reviews</button>
+              <button className="rounded-full text-gray-500 hover:bg-gray-100 px-5 py-2 text-xs font-medium transition-colors">Biometrics</button>
+              <button className="rounded-full text-gray-500 hover:bg-gray-100 px-5 py-2 text-xs font-medium transition-colors">Automation</button>
             </div>
           </div>
         </section>
@@ -167,7 +83,7 @@ export default function BlogPage() {
                 </div>
               </div>
             </div>
-            {/* Right Background Image (Mocking the gauge graphic) */}
+            {/* Right Background Image */}
             <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 opacity-10 md:opacity-100 pointer-events-none">
               <div 
                 className="w-full h-full bg-cover bg-center" 

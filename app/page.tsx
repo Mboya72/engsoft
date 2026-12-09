@@ -198,13 +198,13 @@ export default function Home() {
     <div className="flex flex-col sm:flex-row sm:justify-start gap-3 sm:gap-36 mt-4 sm:mt-6">
       <a
         href="/contact"
-        className="mt-2 sm:mt-4 bg-[#031724] text-white text-sm sm:text-base md:text-lg lg:text-xl px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
+        className="mt-2 sm:mt-4 bg-[#031724] text-white text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
       >
         Get A Quote
       </a>
       <a
         href="/solutions"
-        className="mt-2 sm:mt-4 text-[#031724] text-sm sm:text-base md:text-lg lg:text-xl px-4 py-2 border border-[#031724] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
+        className="mt-2 sm:mt-4 text-[#031724] text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 border border-[#031724] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
       >
         Discover More
       </a>

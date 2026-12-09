@@ -2,7 +2,8 @@
 const fs = require("fs");
 const path = require("path");
 const cheerio = require("cheerio");
-const pLimit = require("p-limit");
+const pLimitModule = require("p-limit");
+const pLimit = pLimitModule.default ?? pLimitModule;
 
 const PORT = 3999;
 const BASE_URL = `http://localhost:${PORT}`;

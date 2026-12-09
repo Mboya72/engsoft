@@ -207,12 +207,12 @@ export default function ContactPage() {
   return (
     <div className="w-full bg-[#fafafa] text-[#1d1d1f] flex flex-col min-h-screen">
       <div className="sticky top-0 z-50 w-full bg-[#fbfbfd]/90 backdrop-blur-md border-b border-gray-200/50">
-        <div className="mx-auto w-full max-w-7xl px-4 md:px-6">
+        <div className="mx-auto w-full max-w-8xl px-4 md:px-6">
           <Navbar />
         </div>
       </div>
 
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 md:px-6 pb-24">
+      <main className="flex-1 mx-auto w-full max-w-8xl px-4 md:px-6 pb-24">
         <div className="text-center max-w-2xl mx-auto pt-12 pb-6">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#031724]">
             Request a Quote

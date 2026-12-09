@@ -2,21 +2,18 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/Footer";
-import { solutions } from "../page"; // Import the data from the parent page
+import { solutions } from "../data"; // Import the data from the parent page
 
 // Generate metadata for SEO dynamically
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const solution = solutions.find((s) => s.slug === slug);
-
-  if (!solution) {
-    return { title: "Solution Not Found" };
-  }
-
-  return {
-    title: `${solution.title} | Engsoft Solutions`,
-    description: solution.blurb,
-  };
+export async function generateStaticParams() {
+  return [
+    { slug: "hr" },
+    { slug: "security" },
+    { slug: "finance" },
+    { slug: "computers" },
+    { slug: "supplies" },
+    { slug: "web" },
+  ];
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {

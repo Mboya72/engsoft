@@ -1,17 +1,8 @@
 "use client";
 
-import React, {
-  useState,
-  useRef,
-  useEffect,
-  useCallback,
-  useId,
-} from "react";
+import React, { useState, useRef, useEffect, useCallback, useId } from "react";
 import { useRouter } from "next/navigation";
 
-// 1. Define the type locally (or import it from a shared types file)
-// Since we are scraping static pages, the shape might be slightly different 
-// from your manual searchIndex.ts. We'll keep it flexible.
 export type SearchItem = {
   id: string;
   title: string;
@@ -28,7 +19,6 @@ export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Search State
   const [searchIndex, setSearchIndex] = useState<SearchItem[]>([]);
   const [results, setResults] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -37,9 +27,10 @@ export const Navbar = () => {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const listboxRef = useRef<HTMLDivElement>(null);
   const listboxId = useId();
 
-  // 2. Fetch the static JSON index on mount
+  // Fetch static JSON index on mount
   useEffect(() => {
     fetch("/search-index.json")
       .then((res) => {
@@ -52,30 +43,29 @@ export const Navbar = () => {
       })
       .catch((err) => {
         console.error("Failed to load search index:", err);
-        setIsIndexLoaded(true); // Mark as loaded anyway so UI doesn't hang
+        setIsIndexLoaded(true);
       });
   }, []);
 
-  // Focus input on open
   useEffect(() => {
     if (isSearchOpen) inputRef.current?.focus();
   }, [isSearchOpen]);
 
-  // Click outside closes search
+  // Outside-click: ignore form AND listbox
   useEffect(() => {
     if (!isSearchOpen) return;
     const handle = (e: MouseEvent) => {
-      if (formRef.current && !formRef.current.contains(e.target as Node)) {
-        setIsSearchOpen(false);
-        setResults([]);
-        setActiveIndex(-1);
-      }
+      const t = e.target as Node;
+      if (formRef.current?.contains(t)) return;
+      if (listboxRef.current?.contains(t)) return;
+      setIsSearchOpen(false);
+      setResults([]);
+      setActiveIndex(-1);
     };
     document.addEventListener("mousedown", handle);
     return () => document.removeEventListener("mousedown", handle);
   }, [isSearchOpen]);
 
-  // Lock scroll for mobile menu
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
     return () => {
@@ -83,13 +73,11 @@ export const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-  // 3. Client-side filtering (Debounced)
+  // Debounced client-side filtering
   useEffect(() => {
     if (!isSearchOpen || !isIndexLoaded) return;
 
     const q = searchQuery.trim().toLowerCase();
-
-    // Don't search for 1 character to save performance
     if (q.length < 2) {
       setResults([]);
       setLoading(false);
@@ -98,51 +86,86 @@ export const Navbar = () => {
     }
 
     setLoading(true);
-
-    // Add a tiny timeout to prevent blocking the UI thread on fast typing
     const timer = setTimeout(() => {
       const filtered = searchIndex
         .filter((item) => {
           const titleMatch = item.title.toLowerCase().includes(q);
           const descMatch = item.description?.toLowerCase().includes(q);
-          const keyMatch = item.keywords?.some((k) =>
-            k.toLowerCase().includes(q)
-          );
+          const keyMatch = item.keywords?.some((k) => k.toLowerCase().includes(q));
           const catMatch = item.category.toLowerCase().includes(q);
-
           return titleMatch || descMatch || keyMatch || catMatch;
         })
-        .slice(0, 8); // Limit to 8 results for the dropdown
+        .slice(0, 8);
 
       setResults(filtered);
       setLoading(false);
       setActiveIndex(-1);
-    }, 150); // 150ms debounce
+    }, 150);
 
     return () => clearTimeout(timer);
   }, [searchQuery, isSearchOpen, searchIndex, isIndexLoaded]);
 
-  // 4. Navigation Handlers
+  const closeSearch = useCallback(() => {
+    setIsSearchOpen(false);
+    setSearchQuery("");
+    setResults([]);
+    setActiveIndex(-1);
+  }, []);
+
+  // ✅ Navigate with anchor, then scroll to section
   const goToItem = useCallback(
     (item: SearchItem) => {
-      setIsSearchOpen(false);
-      setSearchQuery("");
-      setResults([]);
-      setActiveIndex(-1);
-      router.push(item.href);
+      if (!item?.href) {
+        console.error("goToItem: missing href", item);
+        return;
+      }
+
+      // Parse href into path + hash
+      const [path, explicitHash] = item.href.split("#");
+
+      // If no explicit hash, derive anchor from last path segment
+      // e.g. "/solutions/hr-payroll" → "hr-payroll"
+      //      "/shop/cctv-camera" → "cctv-camera"
+      //      "/about" → null (no anchor)
+      let anchor: string | null = explicitHash ?? null;
+      if (!anchor) {
+        const segments = path.split("/").filter(Boolean);
+        const last = segments[segments.length - 1];
+        // Only use as anchor if it's a "detail" page (not top-level)
+        if (segments.length >= 2 && last) {
+          anchor = last;
+        }
+      }
+
+      const targetUrl = anchor ? `${path}#${anchor}` : path;
+      router.push(targetUrl);
+
+      // Scroll to the section after navigation
+      if (anchor) {
+        // Try multiple times in case the page renders slowly
+        const tryScroll = (attempt = 0) => {
+          const el = document.getElementById(anchor!);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (attempt < 6) {
+            // Retry every 150ms up to ~900ms
+            setTimeout(() => tryScroll(attempt + 1), 150);
+          }
+        };
+        setTimeout(() => tryScroll(0), 200);
+      }
+
+      setTimeout(closeSearch, 0);
     },
-    [router]
+    [router, closeSearch]
   );
 
   const goToAllResults = useCallback(() => {
     const q = searchQuery.trim();
     if (!q) return;
-    setIsSearchOpen(false);
-    setSearchQuery("");
-    setResults([]);
-    setActiveIndex(-1);
     router.push(`/search?q=${encodeURIComponent(q)}`);
-  }, [router, searchQuery]);
+    setTimeout(closeSearch, 0);
+  }, [router, searchQuery, closeSearch]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -155,14 +178,11 @@ export const Navbar = () => {
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
-      setIsSearchOpen(false);
-      setResults([]);
-      setActiveIndex(-1);
+      closeSearch();
       setIsMenuOpen(false);
       return;
     }
     if (!results.length) return;
-
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex((i) => (i + 1) % results.length);
@@ -190,7 +210,6 @@ export const Navbar = () => {
           <img src="/logo.png" alt="Logo" className="h-9 w-auto" />
         </a>
 
-        {/* Desktop nav */}
         <div className="hidden md:flex gap-6 lg:gap-25">
           {navLinks.map((link) => (
             <a
@@ -204,7 +223,7 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Search Container */}
+          {/* Search container */}
           <div className="relative">
             <form
               ref={formRef}
@@ -242,7 +261,6 @@ export const Navbar = () => {
                   if (!isSearchOpen) setIsSearchOpen(true);
                 }}
                 aria-label={isSearchOpen ? "Submit search" : "Open search"}
-                aria-expanded={isSearchOpen}
                 className="rounded-lg bg-white p-3 hover:bg-gray-200 transition-colors"
               >
                 <svg
@@ -263,9 +281,10 @@ export const Navbar = () => {
               </button>
             </form>
 
-            {/* Live results dropdown */}
+            {/* Dropdown is a SIBLING of the form */}
             {showPanel && (
               <div
+                ref={listboxRef}
                 id={listboxId}
                 role="listbox"
                 className="absolute right-0 top-full mt-2 w-[min(90vw,28rem)] rounded-xl border border-gray-200 bg-white shadow-xl z-50 overflow-hidden"
@@ -286,16 +305,24 @@ export const Navbar = () => {
                   <ul className="max-h-80 overflow-y-auto py-1">
                     {results.map((item, i) => (
                       <li key={item.id}>
-                        <button
-                          type="button"
+                        <a
+                          href={item.href}
                           role="option"
                           aria-selected={i === activeIndex}
                           onMouseEnter={() => setActiveIndex(i)}
-                          onClick={() => goToItem(item)}
-                          className={`w-full text-left px-4 py-2.5 flex flex-col gap-0.5 transition-colors ${
-                            i === activeIndex
-                              ? "bg-[#E7F1F8]"
-                              : "hover:bg-gray-50"
+                          onClick={(e) => {
+                            if (
+                              e.metaKey ||
+                              e.ctrlKey ||
+                              e.shiftKey ||
+                              e.button !== 0
+                            )
+                              return;
+                            e.preventDefault();
+                            goToItem(item);
+                          }}
+                          className={`block w-full text-left px-4 py-2.5 flex flex-col gap-0.5 transition-colors cursor-pointer ${
+                            i === activeIndex ? "bg-[#E7F1F8]" : "hover:bg-gray-50"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-3">
@@ -311,7 +338,7 @@ export const Navbar = () => {
                               {highlight(item.description, searchQuery)}
                             </span>
                           )}
-                        </button>
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -330,7 +357,6 @@ export const Navbar = () => {
             )}
           </div>
 
-          {/* Contact */}
           <a
             href="/contact"
             className="hidden sm:inline-block rounded-lg bg-[#0D73B5] px-4.5 py-2 text-md font-medium text-white hover:bg-[#0A5A8C] transition-colors"
@@ -338,7 +364,6 @@ export const Navbar = () => {
             Contact Us
           </a>
 
-          {/* Hamburger */}
           <button
             type="button"
             onClick={() => setIsMenuOpen((p) => !p)}
@@ -368,7 +393,6 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile menu */}
       <div
         id="mobile-menu"
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
@@ -399,7 +423,6 @@ export const Navbar = () => {
   );
 };
 
-/** Wrap matched substring in a <mark>. */
 function highlight(text: string, query: string) {
   const q = query.trim();
   if (!q) return text;

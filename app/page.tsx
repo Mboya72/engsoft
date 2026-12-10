@@ -170,7 +170,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      
+
       <div className="sticky top-0 z-50 w-full max-w-8xl mx-auto">
         <Navbar />
       </div>
@@ -179,88 +179,88 @@ export default function Home() {
         {/* ... Keep your existing sections ... */}
         <section
   id="hero"
-  className="relative w-full min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(90deg,#031724_0%,#031724_35%,#0a3a5c_55%,#1481b8_75%,#25A7DF_100%)] flex flex-col justify-between"
+  className="relative w-full min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0D73B5_0%,#0A5A8C_25%,#062D4A_55%,#031724_80%)] flex flex-col justify-between"
 >
-  {/* TOP ROW: text + card deck */}
-  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 p-5 sm:p-6 md:p-8 lg:p-10">
+          {/* TOP ROW: text + card deck */}
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 p-5 sm:p-6 md:p-8 lg:p-10">
+            {/* LEFT: text block */}
+            <div className="text-start text-[#ffffff] max-w-full lg:max-w-[55vw] xl:max-w-[50vw]">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
+                <span className="text-[#F2A235] ">Powering</span> Business
+                Operations Through Technology
+              </h1>
 
-    {/* LEFT: text block */}
-    <div className="text-start text-[#ffffff] max-w-full lg:max-w-[55vw] xl:max-w-[50vw]">
-      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
-        <span className="text-[#F2A235] ">Powering</span> Business Operations Through Technology
-      </h1>
+              <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
+                Empowering businesses with integrated software, security, and
+                infrastructure solutions that streamline operations, enhance
+                productivity, and drive sustainable growth.
+              </p>
 
-      <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
-        Empowering businesses with integrated software, security, and
-        infrastructure solutions that streamline operations, enhance
-        productivity, and drive sustainable growth.
-      </p>
+              <p className="mt-6 md:mt-8 text-sm sm:text-base md:text-lg lg:text-xl">
+                KENYA · UGANDA · TANZANIA · ETHIOPIA · RWANDA
+              </p>
 
-      <p className="mt-6 md:mt-8 text-sm sm:text-base md:text-lg lg:text-xl">
-        KENYA · UGANDA · TANZANIA · ETHIOPIA · RWANDA
-      </p>
+              <div className="flex flex-col sm:flex-row sm:justify-start gap-3 sm:gap-36 mt-4 sm:mt-6">
+                <a
+                  href="/contact"
+                  className="mt-2 sm:mt-4 bg-[#F2A235] text-white text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
+                >
+                  Get A Quote
+                </a>
+                <a
+                  href="/solutions"
+                  className="mt-2 sm:mt-4 text-[#ffffff] text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 border border-[#ffffff] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
+                >
+                  Discover More
+                </a>
+              </div>
 
-      <div className="flex flex-col sm:flex-row sm:justify-start gap-3 sm:gap-36 mt-4 sm:mt-6">
-        <a
-          href="/contact"
-          className="mt-2 sm:mt-4 bg-[#F2A235] text-white text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
-        >
-          Get A Quote
-        </a>
-        <a
-          href="/solutions"
-          className="mt-2 sm:mt-4 text-[#ffffff] text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 border border-[#ffffff] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
-        >
-          Discover More
-        </a>
-      </div>
+              {/* Trusted Customers Block */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="flex -space-x-3" aria-hidden="true">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div
+                      key={i}
+                      className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 border-2 border-white shadow-sm"
+                    />
+                  ))}
+                </div>
 
-      {/* Trusted Customers Block */}
-      <div className="mt-8 flex flex-wrap items-center gap-4">
-        <div className="flex -space-x-3" aria-hidden="true">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 border-2 border-white shadow-sm"
-            />
-          ))}
-        </div>
+                <div className="text-sm mt-8">
+                  <p className="font-bold text-[#ffffff] leading-tight">
+                    Trusted by 2.1k+ Customers
+                  </p>
+                  <p className="text-yellow-500 text-xs flex items-center gap-1">
+                    <span aria-label="Rated 5 out of 5 stars">★★★★★</span>
+                    <span className="text-gray-600 ml-1">20+ Reviews</span>
+                  </p>
+                </div>
+              </div>
+            </div>
 
-        <div className="text-sm mt-8">
-          <p className="font-bold text-[#ffffff] leading-tight">
-            Trusted by 2.1k+ Customers
-          </p>
-          <p className="text-yellow-500 text-xs flex items-center gap-1">
-            <span aria-label="Rated 5 out of 5 stars">★★★★★</span>
-            <span className="text-gray-600 ml-1">20+ Reviews</span>
-          </p>
-        </div>
-      </div>
-    </div>
-
-    {/* RIGHT: Solutions Carousel */}
-<div className="hidden lg:flex items-center justify-center w-[700px] h-[500px] shrink-0">
-  <AutoCarousel />
-</div>
-</div>
-  {/* BOTTOM: marquee */}
-  <div className="relative z-10 w-full pb-4 sm:pb-5">
-    <Marquee speed={40} spaceBetween={80} className="mt-4">
-      {logos.map((logo) => (
-        <div
-          key={logo.src}
-          className="marquee-slide shrink-0 flex items-center justify-center"
-        >
-          <img
-            src={logo.src}
-            alt={logo.alt}
-            className="h-6 sm:h-7 md:h-8 w-auto opacity-70"
-          />
-        </div>
-      ))}
-    </Marquee>
-  </div>
-</section>
+            {/* RIGHT: Solutions Carousel */}
+            <div className="hidden lg:flex items-center justify-center w-[700px] h-[500px] shrink-0">
+              <AutoCarousel />
+            </div>
+          </div>
+          {/* BOTTOM: marquee */}
+          <div className="relative z-10 w-full pb-4 sm:pb-5">
+            <Marquee speed={40} spaceBetween={80} className="mt-4">
+              {logos.map((logo) => (
+                <div
+                  key={logo.src}
+                  className="marquee-slide shrink-0 flex items-center justify-center"
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="h-6 sm:h-7 md:h-8 w-auto opacity-70"
+                  />
+                </div>
+              ))}
+            </Marquee>
+          </div>
+        </section>
 
         <section
           id="about"
@@ -286,7 +286,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
                 Experience the Difference of Professional Technology
               </h2>
-              
+
               <p className="mt-6 text-base md:text-lg text-[#031724]/70 leading-relaxed">
                 Empowering businesses with integrated software, security, and
                 infrastructure solutions that streamline operations, enhance
@@ -297,24 +297,43 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                 <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-                  <h3 className="font-semibold text-[#031724] mb-2">Our Mission</h3>
+                  <h3 className="font-semibold text-[#031724] mb-2">
+                    Our Mission
+                  </h3>
                   <p className="text-sm text-[#031724]/70 leading-relaxed">
-                    We combine industry knowledge, practical tech solutions, and innovation to drive your business operations forward.
+                    We combine industry knowledge, practical tech solutions, and
+                    innovation to drive your business operations forward.
                   </p>
                 </div>
                 <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-                  <h3 className="font-semibold text-[#031724] mb-2">Our Vision</h3>
+                  <h3 className="font-semibold text-[#031724] mb-2">
+                    Our Vision
+                  </h3>
                   <p className="text-sm text-[#031724]/70 leading-relaxed">
-                    We provide innovative software and security solutions that address complex business challenges across East Africa.
+                    We provide innovative software and security solutions that
+                    address complex business challenges across East Africa.
                   </p>
                 </div>
               </div>
 
               <div className="mt-8">
-                <a href="/about" className="inline-flex bg-[#031724] text-white px-6 py-3 rounded-full items-center gap-3 hover:bg-[#0A5A8C] transition-colors group">
+                <a
+                  href="/about"
+                  className="inline-flex bg-[#031724] text-white px-6 py-3 rounded-full items-center gap-3 hover:bg-[#0A5A8C] transition-colors group"
+                >
                   <span className="font-medium">Discover More</span>
                   <span className="bg-white/20 rounded-full p-1 group-hover:bg-white/30 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M5 12h14"></path>
                       <path d="m12 5 7 7-7 7"></path>
                     </svg>
@@ -331,12 +350,16 @@ export default function Home() {
                 className={`rounded-2xl ${stat.bg} ${stat.border} p-6 flex flex-col justify-between min-h-[160px] shadow-sm`}
               >
                 <div className="flex items-start gap-2">
-                  <span className={`mt-1.5 h-1.5 w-1.5 rounded-full ${stat.dot}`} />
+                  <span
+                    className={`mt-1.5 h-1.5 w-1.5 rounded-full ${stat.dot}`}
+                  />
                   <p className={`text-sm font-medium ${stat.subtext}`}>
                     {stat.label}
                   </p>
                 </div>
-                <p className={`text-4xl md:text-5xl font-semibold tracking-tight mt-4 ${stat.text}`}>
+                <p
+                  className={`text-4xl md:text-5xl font-semibold tracking-tight mt-4 ${stat.text}`}
+                >
                   {stat.value}
                 </p>
               </div>
@@ -346,13 +369,18 @@ export default function Home() {
 
         <SolutionsSection />
         <ProductsSection />
-        <TeamSection/>  
+        <TeamSection />
         <TestimonialsSection />
         <ContactSection />
-        </main>
-        <div className="w-full max-w-8xl">
-      <Footer />
-    </div>
+      </main>
+      <div className="w-full max-w-8xl">
+        <Footer />
+      </div>
     </div>
   );
 }
+
+{/* <section
+  id="hero"
+  className="relative w-full min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0A5C91_0%,#09517F_25%,#052E48_55%,#031724_80%)] flex flex-col justify-between"
+></section> */}

@@ -3,9 +3,9 @@ import React from "react";
 export default function ContactSection() {
   return (
     <section
-      id="contact"
-      className="w-full h-[80vh] rounded-2xl bg-white text-[#031724] p-6 md:p-10 mt-6 flex flex-col  "
-    >
+  id="contact"
+  className="w-full rounded-2xl bg-white text-[#031724] p-6 md:p-10 mt-6 flex flex-col"
+>
       {/* Main Heading */}
       <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center text-[#031724]">
         Contact Us
@@ -93,7 +93,7 @@ export default function ContactSection() {
         <div className="flex flex-col sm:flex-row w-full items-center justify-end lg:items-stretch gap-6 lg:gap-15 h-full">
           
           {/* Blue Info Card */}
-          <div className="w-full sm:w-2/3 lg:w-full max-w-sm rounded-2xl bg-[#0D73B5] p-8 text-white flex flex-col justify-between h-full">
+          <div className="w-full sm:w-2/3 lg:w-full max-w-sm rounded-2xl bg-[#0D73B5] p-8 text-white flex flex-col justify-between">
             <div>
               <h3 className="text-xl md:text-2xl font-medium mb-8 leading-snug">
                 Hi! We are always here to help you.

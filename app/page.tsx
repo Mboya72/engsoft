@@ -1,5 +1,7 @@
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import AutoCarousel from "@/components/ImageCarousel";
+import ImageCarousel from "@/components/ImageCarousel";
 import { Marquee } from "@/components/marquee";
 import { Navbar } from "@/components/navbar";
 import ProductsSection from "@/components/ProductsSection";
@@ -177,64 +179,71 @@ export default function Home() {
         {/* ... Keep your existing sections ... */}
         <section
   id="hero"
-  className="relative w-full h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[#f0f0f0] bg-cover bg-[length:auto_100%] sm:bg-cover bg-right bg-no-repeat flex flex-col justify-between"
-  style={{ backgroundImage: "url('/hero.jpg')" }}
+  className="relative w-full min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(90deg,#031724_0%,#031724_35%,#0a3a5c_55%,#1481b8_75%,#25A7DF_100%)] flex flex-col justify-between"
 >
-  <div className="relative z-10 text-start text-[#031724] p-5 sm:p-6 md:p-8 lg:p-10 max-w-full sm:max-w-[85vw] md:max-w-[70vw] lg:max-w-[55vw] xl:max-w-[50vw] 2xl:max-w-[42vw]">
-    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
-      Powering Business Operations Through Technology
-    </h1>
+  {/* TOP ROW: text + card deck */}
+  <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 p-5 sm:p-6 md:p-8 lg:p-10">
 
-    <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
-      Empowering businesses with integrated software, security, and
-      infrastructure solutions that streamline operations, enhance
-      productivity, and drive sustainable growth.
-    </p>
+    {/* LEFT: text block */}
+    <div className="text-start text-[#ffffff] max-w-full lg:max-w-[55vw] xl:max-w-[50vw]">
+      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
+        <span className="text-[#F2A235] ">Powering</span> Business Operations Through Technology
+      </h1>
 
-    <p className="mt-6 md:mt-8 text-sm sm:text-base md:text-lg lg:text-xl">
-      KENYA · UGANDA · TANZANIA · ETHIOPIA · RWANDA
-    </p>
+      <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
+        Empowering businesses with integrated software, security, and
+        infrastructure solutions that streamline operations, enhance
+        productivity, and drive sustainable growth.
+      </p>
 
-    <div className="flex flex-col sm:flex-row sm:justify-start gap-3 sm:gap-36 mt-4 sm:mt-6">
-      <a
-        href="/contact"
-        className="mt-2 sm:mt-4 bg-[#031724] text-white text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
-      >
-        Get A Quote
-      </a>
-      <a
-        href="/solutions"
-        className="mt-2 sm:mt-4 text-[#031724] text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 border border-[#031724] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
-      >
-        Discover More
-      </a>
-    </div>
+      <p className="mt-6 md:mt-8 text-sm sm:text-base md:text-lg lg:text-xl">
+        KENYA · UGANDA · TANZANIA · ETHIOPIA · RWANDA
+      </p>
 
-    {/* ✅ FIXED: Trusted Customers Block */}
-    <div className="mt-8 flex flex-wrap items-center gap-4">
-      {/* Avatar stack */}
-      <div className="flex -space-x-3" aria-hidden="true">
-        {[1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 border-2 border-white shadow-sm"
-          />
-        ))}
+      <div className="flex flex-col sm:flex-row sm:justify-start gap-3 sm:gap-36 mt-4 sm:mt-6">
+        <a
+          href="/contact"
+          className="mt-2 sm:mt-4 bg-[#F2A235] text-white text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 rounded-lg hover:bg-[#0A5A8C] transition-colors text-center"
+        >
+          Get A Quote
+        </a>
+        <a
+          href="/solutions"
+          className="mt-2 sm:mt-4 text-[#ffffff] text-sm sm:text-base md:text-lg lg:text-lg px-4 py-2 border border-[#ffffff] rounded-lg hover:bg-[#0A5A8C] hover:text-white transition-colors text-center"
+        >
+          Discover More
+        </a>
       </div>
 
-      {/* Trust text */}
-      <div className="text-sm mt-8">
-        <p className="font-bold text-[#031724] leading-tight">
-          Trusted by 2.1k+ Customers
-        </p>
-        <p className="text-yellow-500 text-xs flex items-center gap-1">
-          <span aria-label="Rated 5 out of 5 stars">★★★★★</span>
-          <span className="text-gray-600 ml-1">20+ Reviews</span>
-        </p>
+      {/* Trusted Customers Block */}
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="flex -space-x-3" aria-hidden="true">
+          {[1, 2, 3, 4].map((i) => (
+            <div
+              key={i}
+              className="w-10 h-10 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 border-2 border-white shadow-sm"
+            />
+          ))}
+        </div>
+
+        <div className="text-sm mt-8">
+          <p className="font-bold text-[#ffffff] leading-tight">
+            Trusted by 2.1k+ Customers
+          </p>
+          <p className="text-yellow-500 text-xs flex items-center gap-1">
+            <span aria-label="Rated 5 out of 5 stars">★★★★★</span>
+            <span className="text-gray-600 ml-1">20+ Reviews</span>
+          </p>
+        </div>
       </div>
     </div>
-  </div>
 
+    {/* RIGHT: Solutions Carousel */}
+<div className="hidden lg:flex items-center justify-center w-[700px] h-[500px] shrink-0">
+  <AutoCarousel />
+</div>
+</div>
+  {/* BOTTOM: marquee */}
   <div className="relative z-10 w-full pb-4 sm:pb-5">
     <Marquee speed={40} spaceBetween={80} className="mt-4">
       {logos.map((logo) => (
@@ -340,8 +349,10 @@ export default function Home() {
         <TeamSection/>  
         <TestimonialsSection />
         <ContactSection />
-        <Footer />
-      </main>
+        </main>
+        <div className="w-full max-w-8xl">
+      <Footer />
+    </div>
     </div>
   );
 }

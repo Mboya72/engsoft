@@ -151,4 +151,167 @@ export const solutions: Solution[] = [
       "Additionally, we are your one-stop shop for General Infrastructural Supplies, including ID Card Printers for staff badging and USB Fingerprint Readers for desktop authentication.",
     ],
   },
+  // ---------------------------------------------------------
+  // NEW SOLUTIONS ADDED TO MATCH THE GRID ICONS
+  // ---------------------------------------------------------
+  {
+    slug: "call-centers",
+    title: "Call Center Software",
+    blurb: "Advanced telephony, recording and analytics for customer support.",
+    bullets: [
+      "Inbound & Outbound Routing",
+      "Call Recording & Monitoring",
+      "Agent Performance Analytics",
+      "IVR (Interactive Voice Response)",
+    ],
+    content: [
+      "Delivering exceptional customer service requires the right tools. Our Call Center Software is designed for teams that handle high volumes of inbound and outbound calls.",
+      "We implement intelligent routing and Interactive Voice Response (IVR) systems that direct customers to the right agent instantly, reducing wait times.",
+      "Supervisors can monitor live calls, review recordings, and access detailed analytics on agent performance, ensuring your support team operates at peak efficiency.",
+    ],
+  },
+  {
+    slug: "asset-tagging",
+    title: "Asset Tagging & Management",
+    blurb: "Physical tags and software to track your company's fixed assets.",
+    bullets: [
+      "Barcode & RFID Tags",
+      "Anodized Aluminium Tagging",
+      "Asset Tracking Software",
+      "Depreciation & Audit Reports",
+    ],
+    content: [
+      "Tracking physical assets across multiple locations is a common challenge. We provide a complete solution: the software to track them, and the physical tags to identify them.",
+      "We supply durable Anodized Aluminium asset tags, Barcode, and RFID tags that withstand harsh environments.",
+      "Coupled with our Asset Tracking Software, you can scan an item and instantly know its purchase date, assigned user, maintenance history, and current depreciation value.",
+    ],
+  },
+  {
+    slug: "canteen-management",
+    title: "Canteen Management",
+    blurb: "Streamline meal ordering, subsidy tracking and payroll deductions.",
+    bullets: [
+      "Digital Meal Ordering",
+      "Staff Subsidy Tracking",
+      "Payroll Deductions Integration",
+      "Inventory & Stock Control",
+    ],
+    content: [
+      "Managing a staff canteen can be a logistical headache. Our Canteen Management system digitizes the entire process.",
+      "Employees can pre-order meals or swipe their biometric ID cards at the canteen. The system automatically tracks their daily allowance or subsidy limits.",
+      "At the end of the month, any personal meal purchases are automatically deducted from their payroll, eliminating the need for cash handling and manual reconciliation.",
+    ],
+  },
+  {
+    slug: "ticket-helpdesk",
+    title: "Ticket & Helpdesk",
+    blurb: "Centralized ticketing for IT support, maintenance and facilities.",
+    bullets: [
+      "Ticket Creation & Assignment",
+      "SLA Tracking & Escalation",
+      "Knowledge Base Integration",
+      "Mobile Support Access",
+    ],
+    content: [
+      "Whether it's an IT issue or a facilities maintenance request, your internal teams need a structured way to handle complaints. Our Ticket & Helpdesk system provides a single portal for all requests.",
+      "Users submit tickets, which are automatically routed to the right department. Managers can set Service Level Agreements (SLAs) to ensure issues are resolved within a specific timeframe.",
+      "All historical data is stored in a searchable knowledge base, allowing your teams to resolve recurring issues faster.",
+    ],
+  },
+  {
+    slug: "field-workforce",
+    title: "Field Workforce Management",
+    blurb: "GPS tracking and mobile check-ins for off-site employees.",
+    bullets: [
+      "Mobile GPS Tracking",
+      "Geofenced Clocking",
+      "Task & Route Assignment",
+      "Real-time Reporting",
+    ],
+    content: [
+      "Managing a field workforce (sales reps, drivers, technicians) is difficult without visibility. Our mobile solution allows remote employees to clock in and out using their smartphones.",
+      "Using geofencing, the system ensures they are actually at the client site before they clock in. Managers can assign daily tasks and routes and track their progress in real time.",
+      "This provides total transparency and allows you to accurately calculate travel time, overtime, and field productivity.",
+    ],
+  },
+  {
+    slug: "project-management",
+    title: "Project Management",
+    blurb: "Plan, track and deliver projects on time and within budget.",
+    bullets: [
+      "Gantt Charts & Timelines",
+      "Task Assignment & Dependencies",
+      "Budget & Resource Tracking",
+      "Team Collaboration Tools",
+    ],
+    content: [
+      "Delivering projects on time and within budget is critical. Our Project Management software provides a central hub for your project teams.",
+      "Use Gantt charts and Kanban boards to map out every phase of a project, assign tasks, and track dependencies.",
+      "Keep real-time tabs on project budgets, resource allocation, and timesheets, ensuring that scope creep and budget overruns are caught immediately.",
+    ],
+  },
+  {
+    slug: "property-management",
+    title: "Property Management",
+    blurb: "Manage tenants, leases, rent collection and maintenance.",
+    bullets: [
+      "Tenant & Lease Tracking",
+      "Rent Invoicing & Collection",
+      "Maintenance Request Tracking",
+      "Financial Reporting",
+    ],
+    content: [
+      "For landlords and property managers, keeping track of leases, rent, and maintenance can be overwhelming. Our Property Management module simplifies everything.",
+      "Track lease start and end dates, automatically generate monthly rent invoices, and log maintenance requests.",
+      "Owners get a real-time financial dashboard showing occupancy rates, rent collected, and operating expenses, making property portfolio management seamless.",
+    ],
+  },
+  {
+    slug: "biometric-locks",
+    title: "Biometric Locks",
+    blurb: "Keyless entry for server rooms, executive offices and homes.",
+    bullets: [
+      "Fingerprint Door Locks",
+      "PIN & RFID Card Access",
+      "Audit Trail Logs",
+      "Emergency Key Override",
+    ],
+    content: [
+      "Sometimes full access control systems are overkill. For specific doors (like a server room, safe, or executive office), our standalone Biometric Locks are the perfect solution.",
+      "These heavy-duty digital locks replace traditional keys. Access is granted via fingerprint, PIN code, or RFID card.",
+      "The locks store an internal log of every time the door was opened and by whom, giving you security without the need for complex wiring.",
+    ],
+  },
+  {
+    slug: "barriers-turnstiles",
+    title: "Barriers & Turnstiles",
+    blurb: "Heavy-duty physical access control for parking and lobbies.",
+    bullets: [
+      "Boom Barriers & Parking Gates",
+      "Tripod & Full-Height Turnstiles",
+      "Speed Gates",
+      "Vehicle Access Control",
+    ],
+    content: [
+      "Physical barriers ensure that only one person or vehicle passes through at a time, preventing tailgating. We supply and install a wide range of high-quality physical control hardware.",
+      "For parking lots, we install automatic Boom Barriers that open via RFID cards or long-range UHF tags.",
+      "For building lobbies, we install Tripod Turnstiles, Speed Gates, and Full-Height Turnstiles that integrate with your biometric access control system.",
+    ],
+  },
+  {
+    slug: "parking-systems",
+    title: "Parking Systems",
+    blurb: "Complete automation for entry, exit and space management.",
+    bullets: [
+      "ANPR (License Plate Recognition)",
+      "Ticket & Barcode Dispensers",
+      "Parking Guidance Sensors",
+      "Payment Kiosks",
+    ],
+    content: [
+      "Maximize your parking revenue and eliminate manual ticketing with our automated Parking Systems.",
+      "We install ANPR (Automatic Number Plate Recognition) cameras that allow authorized vehicles to enter and exit without stopping or rolling down their windows.",
+      "For commercial malls, our systems include ticket dispensers, payment kiosks, and overhead guidance sensors that direct drivers to empty spaces.",
+    ],
+  },
 ];

@@ -25,3 +25,24 @@ body {
   font-family: "Urbanist", sans-serif;
 }
 
+@layer components {
+  .card-deck {
+    @apply relative flex items-center justify-center w-[320px] h-[320px];
+    perspective: 1200px;
+  }
+
+  .deck-card {
+    @apply absolute w-[270px] h-[350px] bg-[#111] text-white rounded-2xl
+           flex items-center justify-center font-semibold text-base
+           shadow-[0_10px_30px_rgba(0,0,0,0.45)]
+           transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)]
+           origin-bottom;
+    /* Idle: stacked on top of each other (centered, slight tilt so it looks like a deck) */
+    transform: translateX(0) translateY(0) rotate(calc(var(--z) * -2deg));
+  }
+
+  /* Hover: fan out */
+  .group:hover .deck-card {
+    transform: translateX(var(--hx)) translateY(var(--hy)) rotate(var(--hr));
+  }
+}

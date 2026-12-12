@@ -179,18 +179,18 @@ export default function Home() {
         {/* ... Keep your existing sections ... */}
         <section
   id="hero"
-  className="relative w-full lg:h-auto lg:min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0D73B5_0%,#0A5A8C_25%,#062D4A_55%,#031724_80%)] flex flex-col justify-between"
+  className="relative w-full lg:h-auto h-[85vh] lg:min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0D73B5_0%,#0A5A8C_25%,#062D4A_55%,#031724_80%)] flex flex-col justify-between"
 >
           {/* TOP ROW: text + card deck */}
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 p-5 sm:p-6 md:p-8 lg:p-10">
             {/* LEFT: text block */}
             <div className="text-start text-[#ffffff] max-w-full lg:max-w-[55vw] xl:max-w-[50vw]">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
+              <h1 className="text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-[80px] mb-10 font-bold leading-[1.05]">
                 <span className="text-[#F2A235] ">Powering</span> Business
                 Operations Through Technology
               </h1>
 
-              <p className="mt-4 text-sm sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
+              <p className="mt-4 text-md sm:text-base md:text-lg lg:text-xl max-w-full md:max-w-[95%] lg:max-w-[85%]">
                 Empowering businesses with integrated software, security, and
                 infrastructure solutions that streamline operations, enhance
                 productivity, and drive sustainable growth.

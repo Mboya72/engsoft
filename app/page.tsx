@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 const logos = [
   { src: "/clients/clinton foundation.svg", alt: "Clinton Foundation" },
   { src: "/clients/credit bank.svg", alt: "Credit Bank" },
-  { src: "/clients/cytonn-investments.svg", alt: "Cytonn Investments" },
+  { src: "/clients/Cytonn-investments.svg", alt: "Cytonn Investments" },
   { src: "/clients/liquid-telecom.svg", alt: "Liquid Telecom" },
   { src: "/clients/posta.svg", alt: "Posta Kenya" },
   { src: "/clients/sidian bank.svg", alt: "Sidian Bank" },

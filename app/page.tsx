@@ -179,7 +179,7 @@ export default function Home() {
         {/* ... Keep your existing sections ... */}
         <section
   id="hero"
-  className="relative w-full lg:h-auto h-[85vh] lg:min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0D73B5_0%,#0A5A8C_25%,#062D4A_55%,#031724_80%)] flex flex-col justify-between"
+  className="relative w-full lg:h-auto h-[79vh] lg:min-h-[86vh] mt-6 mb-6 rounded-2xl overflow-hidden bg-[linear-gradient(180deg,#0D73B5_0%,#0A5A8C_25%,#062D4A_55%,#031724_80%)] flex flex-col justify-between"
 >
           {/* TOP ROW: text + card deck */}
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 p-5 sm:p-6 md:p-8 lg:p-10">
